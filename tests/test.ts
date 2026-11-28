@@ -1,13 +1,13 @@
 import { Wallet } from '../src';
 
-process.env.BLUSALT_API_URL='https://wallets.blusalt.net';
+// Set BLUSALT_API_URL, BLUSALT_API_KEY and BLUSALT_TEST_WALLET_REFERENCE in your environment (use the sandbox, not production).
 
-const blusaltWallet = new Wallet("live_061b53cb88d868ab23b20c2b687e2169be22ca5f93cef83b51ade392d42a088746c808e381833272c26d03ac5a3234ad1637301161816");
+const blusaltWallet = new Wallet({ apiKey: process.env.BLUSALT_API_KEY });
 (async () => {
     console.log('transfer');
     try{
         const response = await  blusaltWallet.transfer({
-            wallet_reference: "ACC_fur7m0JalXWM",
+            wallet_reference: process.env.BLUSALT_TEST_WALLET_REFERENCE as string,
             currency: "NGN",
             destination: {
                 type: "bank",
@@ -18,7 +18,7 @@ const blusaltWallet = new Wallet("live_061b53cb88d868ab23b20c2b687e2169be22ca5f9
             narration: "james test"
         });
 
-        // const response = await blusaltWallet.getWallet("ACC_fur7m0JalXWM");
+        // const response = await blusaltWallet.getWallet(process.env.BLUSALT_TEST_WALLET_REFERENCE as string);
         console.log(response);
 
 
